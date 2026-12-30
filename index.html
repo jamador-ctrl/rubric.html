@@ -300,7 +300,7 @@ footer {
   <button onclick="makeReport()">
     📋 Copy Results for Virtual Classroom
   </button>
-<button type="button" class="reset" onclick="resetRubric()">
+<button type="button" class="reset" id="resetButton">
   ↻ Start Again
 </button>
 </div>
@@ -508,6 +508,9 @@ function resetRubric() {
 
   window.scrollTo(0, 0);
 }
+  document.getElementById("resetButton").addEventListener("click", function() {
+  resetRubric();
+});
 </script>
 </body>
 </html>
