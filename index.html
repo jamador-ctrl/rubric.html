@@ -300,9 +300,8 @@ footer {
   <button onclick="makeReport()">
     📋 Copy Results for Virtual Classroom
   </button>
-<button type="button" class="reset"
-onclick="alert('The Start Again button was clicked!')">
-↻ Start Again
+<button type="button" class="reset" onclick="resetRubric()">
+  ↻ Start Again
 </button>
 </div>
 
@@ -488,31 +487,27 @@ function copyResults() {
 }
 
 function resetRubric() {
-  // Reset all rubric answers
+
   document.querySelectorAll('#rubric input[type="radio"]').forEach(input => {
     input.checked = false;
   });
 
-  // Clear teacher comments
   document.querySelectorAll('#rubric textarea').forEach(textarea => {
     textarea.value = "";
   });
 
-  // Clear student information
   document.getElementById("student").value = "";
   document.getElementById("date").value = "";
 
-  // Hide and clear report
   document.getElementById("report").value = "";
   document.getElementById("reportArea").style.display = "none";
 
-  // Reset score
-  updateScore();
+  document.getElementById("total").textContent = "0";
+  document.getElementById("message").textContent =
+    "Choose an answer in each section!";
 
-  // Return to beginning
   window.scrollTo(0, 0);
 }
-
 </script>
 </body>
 </html>
