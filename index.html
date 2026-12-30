@@ -8,245 +8,45 @@
 
 <style>
 * { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  padding: 18px;
-  background: #f0f6ed;
-  color: #294638;
-  font-family: Arial, sans-serif;
-}
-
-.container {
-  max-width: 850px;
-  margin: auto;
-  background: white;
-  border-radius: 20px;
-  overflow: hidden;
-  box-shadow: 0 4px 20px #29463818;
-}
-
-header {
-  text-align: center;
-  padding: 30px 18px;
-  background: #315f49;
-  color: white;
-}
-
-header h1 {
-  font-size: 30px;
-  margin: 0 0 10px;
-}
-
-header p {
-  font-size: 17px;
-  line-height: 1.5;
-  margin: 5px;
-}
-
-.student {
-  padding: 20px;
-  background: #eaf3e9;
-  display: flex;
-  gap: 15px;
-  flex-wrap: wrap;
-}
-
-.student label {
-  flex: 1;
-  min-width: 180px;
-  font-weight: bold;
-}
-
-input[type=text] {
-  display: block;
-  width: 100%;
-  padding: 12px;
-  margin-top: 8px;
-  border: 2px solid #c7d9ca;
-  border-radius: 9px;
-  font-size: 16px;
-}
-
-.content {
-  padding: 20px;
-}
-
-.intro {
-  text-align: center;
-  font-size: 17px;
-  line-height: 1.5;
-  margin-bottom: 20px;
-}
-
-.key {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 9px;
-  margin-bottom: 25px;
-}
-
-.key div {
-  text-align: center;
-  padding: 12px 5px;
-  border-radius: 12px;
-  font-weight: bold;
-  font-size: 14px;
-  line-height: 1.5;
-}
-
+body { margin: 0; padding: 18px; background: #f0f6ed; color: #294638; font-family: Arial, sans-serif; }
+.container { max-width: 850px; margin: auto; background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 4px 20px #29463818; }
+header { text-align: center; padding: 30px 18px; background: #315f49; color: white; }
+header h1 { font-size: 30px; margin: 0 0 10px; }
+header p { font-size: 17px; line-height: 1.5; margin: 5px; }
+.student { padding: 20px; background: #eaf3e9; display: flex; gap: 15px; flex-wrap: wrap; }
+.student label { flex: 1; min-width: 180px; font-weight: bold; }
+input[type=text] { display: block; width: 100%; padding: 12px; margin-top: 8px; border: 2px solid #c7d9ca; border-radius: 9px; font-size: 16px; }
+.content { padding: 20px; }
+.intro { text-align: center; font-size: 17px; line-height: 1.5; margin-bottom: 20px; }
+.key { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-bottom: 25px; }
+.key div { text-align: center; padding: 12px 5px; border-radius: 12px; font-weight: bold; font-size: 14px; line-height: 1.5; }
 .green { background: #dff1df; }
 .yellow { background: #fff0c9; }
 .pink { background: #fce4e0; }
-
-.category {
-  border: 2px solid #dce9dd;
-  border-radius: 14px;
-  margin-bottom: 20px;
-  overflow: hidden;
-}
-
-.category h2 {
-  background: #eaf3e9;
-  padding: 15px;
-  margin: 0;
-  font-size: 21px;
-}
-
-.choices {
-  padding: 12px;
-  display: grid;
-  gap: 10px;
-}
-
-.choice {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 14px;
-  border-radius: 12px;
-  cursor: pointer;
-  border: 2px solid transparent;
-  font-size: 16px;
-  line-height: 1.5;
-}
-
-.choice input {
-  width: 21px;
-  height: 21px;
-  flex-shrink: 0;
-  margin-top: 3px;
-  accent-color: #315f49;
-}
-
-.choice strong {
-  display: block;
-  margin-bottom: 3px;
-  font-size: 17px;
-}
-
+.category { border: 2px solid #dce9dd; border-radius: 14px; margin-bottom: 20px; overflow: hidden; }
+.category h2 { background: #eaf3e9; padding: 15px; margin: 0; font-size: 21px; }
+.choices { padding: 12px; display: grid; gap: 10px; }
+.choice { display: flex; align-items: flex-start; gap: 12px; padding: 14px; border-radius: 12px; cursor: pointer; border: 2px solid transparent; font-size: 16px; line-height: 1.5; }
+.choice input { width: 21px; height: 21px; flex-shrink: 0; margin-top: 3px; accent-color: #315f49; }
+.choice strong { display: block; margin-bottom: 3px; font-size: 17px; }
 .choice.green { background: #eff8ee; }
 .choice.yellow { background: #fff8e6; }
 .choice.pink { background: #fff0ed; }
-
-.choice:has(input:checked) {
-  border-color: #315f49;
-  font-weight: bold;
-}
-
-.feedback {
-  padding: 12px;
-  border-top: 1px solid #e1e9e1;
-}
-
-.feedback label {
-  font-weight: bold;
-  font-size: 15px;
-}
-
-.feedback textarea {
-  width: 100%;
-  margin-top: 8px;
-  padding: 12px;
-  border: 2px solid #dce9dd;
-  border-radius: 9px;
-  min-height: 65px;
-  font: 15px Arial;
-  resize: vertical;
-}
-
-.scorebox {
-  text-align: center;
-  background: #315f49;
-  color: white;
-  padding: 23px;
-  border-radius: 15px;
-  margin-top: 25px;
-}
-
-.scorebox h2 {
-  margin: 0 0 10px;
-}
-
-.score {
-  font-size: 42px;
-  font-weight: bold;
-}
-
-#message {
-  font-size: 16px;
-  margin-bottom: 0;
-}
-
-.buttons {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin-top: 20px;
-}
-
-button {
-  flex: 1;
-  min-width: 180px;
-  padding: 15px;
-  border: none;
-  border-radius: 10px;
-  background: #315f49;
-  color: white;
-  font-size: 16px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-button:hover {
-  background: #234532;
-}
-
-button.reset {
-  background: #e6eee7;
-  color: #315f49;
-}
-
-.report {
-  display: none;
-  margin-top: 20px;
-}
-
-.report textarea {
-  width: 100%;
-  min-height: 280px;
-  padding: 12px;
-  font: 14px Arial;
-  line-height: 1.5;
-}
-
-footer {
-  background: #eaf3e9;
-  text-align: center;
-  padding: 18px;
-  font-size: 15px;
-}
-
+.choice:has(input:checked) { border-color: #315f49; font-weight: bold; }
+.feedback { padding: 12px; border-top: 1px solid #e1e9e1; }
+.feedback label { font-weight: bold; font-size: 15px; }
+.feedback textarea { width: 100%; margin-top: 8px; padding: 12px; border: 2px solid #dce9dd; border-radius: 9px; min-height: 65px; font: 15px Arial; resize: vertical; }
+.scorebox { text-align: center; background: #315f49; color: white; padding: 23px; border-radius: 15px; margin-top: 25px; }
+.scorebox h2 { margin: 0 0 10px; }
+.score { font-size: 42px; font-weight: bold; }
+#message { font-size: 16px; margin-bottom: 0; }
+.buttons { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
+button { flex: 1; min-width: 180px; padding: 15px; border: none; border-radius: 10px; background: #315f49; color: white; font-size: 16px; font-weight: bold; cursor: pointer; }
+button:hover { background: #234532; }
+button.reset { background: #e6eee7; color: #315f49; }
+.report { display: none; margin-top: 20px; }
+.report textarea { width: 100%; min-height: 280px; padding: 12px; font: 14px Arial; line-height: 1.5; }
+footer { background: #eaf3e9; text-align: center; padding: 18px; font-size: 15px; }
 @media(max-width: 550px) {
   .key { grid-template-columns: 1fr; }
   header h1 { font-size: 25px; }
@@ -257,7 +57,7 @@ footer {
 
 <body>
 
-<div class="container">
+<div class="container" id="top">
 
 <header>
   <h1>🌎 Environmental Guardian 🌱</h1>
@@ -278,9 +78,7 @@ footer {
 
 <div class="content">
 
-<p class="intro">
-  🌿 Read each section and choose the answer that best describes your work!
-</p>
+<p class="intro">🌿 Read each section and choose the answer that best describes your work!</p>
 
 <div class="key">
   <div class="green">🌟 I DID IT!<br>2 points</div>
@@ -297,25 +95,19 @@ footer {
 </div>
 
 <div class="buttons">
-  <button onclick="makeReport()">
-    📋 Copy Results for Virtual Classroom
-  </button>
-<button type="button" class="reset" id="resetButton">
-  ↻ Start Again
-</button>
+  <button type="button" onclick="makeReport()">📋 Copy Results for Virtual Classroom</button>
+  <button type="button" class="reset" onclick="resetRubric()">↻ Start Again v2</button>
 </div>
 
 <div class="report" id="reportArea">
   <h3>📋 Assessment Results</h3>
   <textarea id="report" readonly></textarea>
-  <button onclick="copyResults()">Copy My Results</button>
+  <button type="button" onclick="copyResults()">Copy My Results</button>
 </div>
 
 </div>
 
-<footer>
-  🌍 Great job, Environmental Guardian! Every little action helps our planet!
-</footer>
+<footer>🌍 Great job, Environmental Guardian! Every little action helps our planet!</footer>
 
 </div>
 
@@ -364,12 +156,7 @@ const criteria = [
 }
 ];
 
-const names = [
- "I DID IT!",
- "ALMOST THERE!",
- "MORE PRACTICE!"
-];
-
+const names = ["I DID IT!", "ALMOST THERE!", "MORE PRACTICE!"];
 const emojis = ["🌟", "🌱", "💚"];
 const points = [2, 1, 0];
 const colors = ["green", "yellow", "pink"];
@@ -385,8 +172,7 @@ criteria.forEach((item, i) => {
  item.levels.forEach((description, j) => {
   html += `
    <label class="choice ${colors[j]}">
-    <input type="radio" name="criterion${i}"
-      value="${j}" onchange="updateScore()">
+    <input type="radio" name="criterion${i}" value="${j}" onchange="updateScore()">
     <span>
       <strong>${emojis[j]} ${names[j]} (${points[j]} points)</strong>
       ${description}
@@ -410,10 +196,7 @@ function updateScore() {
  let completed = 0;
 
  criteria.forEach((item, i) => {
-  const selected = document.querySelector(
-   `input[name="criterion${i}"]:checked`
-  );
-
+  const selected = document.querySelector(`input[name="criterion${i}"]:checked`);
   if (selected) {
    total += points[Number(selected.value)];
    completed++;
@@ -421,7 +204,6 @@ function updateScore() {
  });
 
  document.getElementById("total").textContent = total;
-
  document.getElementById("message").textContent =
   completed < 5
    ? "Keep going! Choose an answer in every section."
@@ -432,16 +214,11 @@ function makeReport() {
  let total = 0;
  let report = "ENVIRONMENTAL GUARDIAN - ASSESSMENT\n";
  report += "===================================\n";
- report += "Student / Team: " +
-  (document.getElementById("student").value || "Not provided") + "\n";
- report += "Date: " +
-  (document.getElementById("date").value || "Not provided") + "\n\n";
+ report += "Student / Team: " + (document.getElementById("student").value || "Not provided") + "\n";
+ report += "Date: " + (document.getElementById("date").value || "Not provided") + "\n\n";
 
  criteria.forEach((item, i) => {
-  const selected = document.querySelector(
-   `input[name="criterion${i}"]:checked`
-  );
-
+  const selected = document.querySelector(`input[name="criterion${i}"]:checked`);
   const level = selected ? Number(selected.value) : -1;
   const score = level >= 0 ? points[level] : 0;
   total += score;
@@ -450,8 +227,7 @@ function makeReport() {
   report += "Score: " + score + " / 2\n";
 
   item.levels.forEach((description, j) => {
-   report += (level === j ? "✓ " : "✗ ") +
-    names[j] + ": " + description + "\n";
+   report += (level === j ? "✓ " : "✗ ") + names[j] + ": " + description + "\n";
   });
 
   report += "Teacher feedback: " +
@@ -463,9 +239,7 @@ function makeReport() {
 
  document.getElementById("report").value = report;
  document.getElementById("reportArea").style.display = "block";
- document.getElementById("reportArea").scrollIntoView({
-  behavior: "smooth"
- });
+ document.getElementById("reportArea").scrollIntoView({ behavior: "smooth" });
 }
 
 function copyResults() {
@@ -487,30 +261,22 @@ function copyResults() {
 }
 
 function resetRubric() {
-
   document.querySelectorAll('#rubric input[type="radio"]').forEach(input => {
     input.checked = false;
   });
-
   document.querySelectorAll('#rubric textarea').forEach(textarea => {
     textarea.value = "";
   });
 
   document.getElementById("student").value = "";
   document.getElementById("date").value = "";
-
   document.getElementById("report").value = "";
   document.getElementById("reportArea").style.display = "none";
-
   document.getElementById("total").textContent = "0";
-  document.getElementById("message").textContent =
-    "Choose an answer in each section!";
+  document.getElementById("message").textContent = "✅ All cleared! Choose an answer in each section.";
 
-  window.scrollTo(0, 0);
+  document.getElementById("top").scrollIntoView();
 }
-  document.getElementById("resetButton").addEventListener("click", function() {
-  resetRubric();
-});
 </script>
 </body>
 </html>
