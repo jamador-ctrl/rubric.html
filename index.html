@@ -487,9 +487,8 @@ function copyResults() {
 }
 
 function resetRubric() {
-  if (!confirm("Start a new assessment?")) return;
 
-  // Clear all selected rubric answers
+  // Clear all selected answers
   document.querySelectorAll('#rubric input[type="radio"]').forEach(input => {
     input.checked = false;
   });
@@ -502,7 +501,22 @@ function resetRubric() {
   // Clear student information
   document.getElementById("student").value = "";
   document.getElementById("date").value = "";
-updateScore();
+
+  // Clear previous report
+  document.getElementById("report").value = "";
+  document.getElementById("reportArea").style.display = "none";
+
+  // Reset score and instructions
+  document.getElementById("total").textContent = "0";
+  document.getElementById("message").textContent =
+    "Choose an answer in each section!";
+
+  // Return to the top
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+}
 
 </script>
 </body>
