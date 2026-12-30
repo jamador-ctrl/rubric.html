@@ -487,13 +487,12 @@ function copyResults() {
 }
 
 function resetRubric() {
-
-  // Clear all selected answers
+  // Reset all rubric answers
   document.querySelectorAll('#rubric input[type="radio"]').forEach(input => {
     input.checked = false;
   });
 
-  // Clear teacher feedback
+  // Clear teacher comments
   document.querySelectorAll('#rubric textarea').forEach(textarea => {
     textarea.value = "";
   });
@@ -502,20 +501,15 @@ function resetRubric() {
   document.getElementById("student").value = "";
   document.getElementById("date").value = "";
 
-  // Clear previous report
+  // Hide and clear report
   document.getElementById("report").value = "";
   document.getElementById("reportArea").style.display = "none";
 
-  // Reset score and instructions
-  document.getElementById("total").textContent = "0";
-  document.getElementById("message").textContent =
-    "Choose an answer in each section!";
+  // Reset score
+  updateScore();
 
-  // Return to the top
-  window.scrollTo({
-    top: 0,
-    behavior: "smooth"
-  });
+  // Return to beginning
+  window.scrollTo(0, 0);
 }
 
 </script>
