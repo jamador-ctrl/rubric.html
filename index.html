@@ -487,16 +487,21 @@ function copyResults() {
 }
 
 function resetRubric() {
- if (!confirm("Start a new assessment?")) return;
+  if (!confirm("Start a new assessment?")) return;
 
- document.querySelectorAll('input[type="radio"]').forEach(x => x.checked = false);
- document.querySelectorAll("textarea").forEach(x => x.value = "");
- document.getElementById("student").value = "";
- document.getElementById("date").value = "";
- document.getElementById("reportArea").style.display = "none";
- updateScore();
-}
+  // Clear all selected rubric answers
+  document.querySelectorAll('#rubric input[type="radio"]').forEach(input => {
+    input.checked = false;
+  });
 
+  // Clear teacher feedback
+  document.querySelectorAll('#rubric textarea').forEach(textarea => {
+    textarea.value = "";
+  });
+
+  // Clear student information
+  document.getElementById("student").value = "";
+  document.getElementById("date").value = "";
 updateScore();
 
 </script>
